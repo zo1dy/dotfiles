@@ -1,0 +1,78 @@
+{
+    "files.autoSave": "off",
+    "git.ignoreLegacyWarning": true,
+    "python.showStartPage": false,
+    "django.snippets.exclude": [
+        "cms",
+        "wagtail"
+    ],
+
+    "python.linting.pylintArgs": [
+        "--load-plugins=pylint_django",
+        //"--errors-only"
+    ],
+    "explorer.confirmDelete": false,
+    "docker.showStartPage": false,
+    "editor.unicodeHighlight.nonBasicASCII": false,
+    "terminal.integrated.scrollback": 256000,
+    "workbench.colorTheme": "Visual Studio Dark",
+    "workbench.startupEditor": "none",
+    "git.confirmSync": false,
+    "extensions.ignoreRecommendations": true,
+
+    "go.toolsManagement.autoUpdate": true,
+    "go.useLanguageServer": true, // при наборе кода, активирует подсказки, навигацию по коду, форматирование
+    "editor.codeActionsOnSave": {}, // действия при сохранении файла, ничего не указываем чтобы не было конфликтов при сохранении go файлов
+    "go.formatTool": "gofumpt", // утилита для форматирования go файлов.https://github.com/mvdan/gofumpt
+    "[go]": {
+        "editor.formatOnSave": true, // при сохранении файла, будет выполняться форматирование при помощи утилиты gofumpt
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+        }
+    },
+    "code-runner.saveFileBeforeRun": true, // сохраняет файл перед запуском
+    "code-runner.clearPreviousOutput": true, // очищает результат предыдущего запуска перез запуском
+    "code-runner.runInTerminal": true,
+    "chat.commandCenter.enabled": false,
+    "explorer.fileNesting.patterns": {
+        "*.ts": "${capture}.js",
+        "*.js": "${capture}.js.map, ${capture}.min.js, ${capture}.d.ts",
+        "*.jsx": "${capture}.js",
+        "*.tsx": "${capture}.ts",
+        "tsconfig.json": "tsconfig.*.json",
+        "package.json": "package-lock.json, yarn.lock, pnpm-lock.yaml, bun.lockb",
+        "*.sqlite": "${capture}.${extname}-*",
+        "*.db": "${capture}.${extname}-*",
+        "*.sqlite3": "${capture}.${extname}-*",
+        "*.db3": "${capture}.${extname}-*",
+        "*.sdb": "${capture}.${extname}-*",
+        "*.s3db": "${capture}.${extname}-*"
+    },
+    "docker.extension.dockerEngineAvailabilityPrompt": false,
+    "settingsSync.ignoredExtensions": [
+        "ms-vscode.node-debug2",
+        "ms-vscode.node-debug"
+    ],
+    "terminal.integrated.defaultProfile.windows": "Git Bash",
+    "pylint.path": [
+        ".venv",
+        ".env"
+    ],
+    "editor.minimap.size": "fill",
+    "[python]": {
+        "diffEditor.ignoreTrimWhitespace": false,
+        "editor.defaultColorDecorators": "never",
+        "editor.formatOnType": true,
+        "editor.wordBasedSuggestions": "off"
+    },
+    "diffEditor.ignoreTrimWhitespace": false,
+    "remote.SSH.experimental.chat": false,
+    "telemetry.feedback.enabled": false,
+    "chat.agent.enabled": false,
+    "chat.notifyWindowOnConfirmation": false,
+    "javascript.updateImportsOnFileMove.enabled": "never",
+    "terminal.integrated.stickyScroll.enabled": false,
+    "workbench.settings.applyToAllProfiles": [
+    
+    ] // запуск в терминале VSCode
+}
