@@ -1,78 +1,246 @@
 {
-    "files.autoSave": "off",
-    "git.ignoreLegacyWarning": true,
-    "python.showStartPage": false,
-    "django.snippets.exclude": [
-        "cms",
-        "wagtail"
-    ],
+  "update.mode": "manual",
+  "extensions.autoUpdate": false,
 
-    "python.linting.pylintArgs": [
-        "--load-plugins=pylint_django",
-        //"--errors-only"
-    ],
-    "explorer.confirmDelete": false,
-    "docker.showStartPage": false,
-    "editor.unicodeHighlight.nonBasicASCII": false,
-    "terminal.integrated.scrollback": 256000,
-    "workbench.colorTheme": "Visual Studio Dark",
-    "workbench.startupEditor": "none",
-    "git.confirmSync": false,
-    "extensions.ignoreRecommendations": true,
+  // Anti-slop:
+  "editor.aiStats.enabled": false,
+  "telemetry.editStats.showStatusBar": false,
+  "editor.experimental.treeSitterTelemetry": false,
+  "telemetry.editStats.enabled": false,
+  "chat.useAgentSkills": false,
+  "chat.disableAIFeatures": true,
+  "chat.mcp.discovery.enabled": {
+    "claude-desktop": false,
+    "windsurf": false,
+    "cursor-global": false,
+    "cursor-workspace": false
+  },
+  "chat.math.enabled": false,
+  "chat.sendElementsToChat.enabled": false,
+  "chat.checkpoints.enabled": false,
+  "chat.commandCenter.enabled": false,
+  "chat.agent.maxRequests": 0,
+  "chat.detectParticipant.enabled": false,
+  "chat.extensionTools.enabled": false,
+  "mermaid-chat.enabled": false,
+  "chat.extensionUnification.enabled": false,
+  "chat.mcp.access": "none",
+  "chat.mcp.autostart": "never",
+  "chat.mcp.assisted.nuget.enabled": false,
+  "chat.mcp.gallery.enabled": false,
+  "chat.implicitContext.enabled": {
+    "panel": "never"
+  },
+  "chat.tools.terminal.enableAutoApprove": false,
+  "chat.viewTitle.enabled": false,
+  "chat.viewWelcome.enabled": false,
+  "chat.viewSessions.enabled": false,
 
-    "go.toolsManagement.autoUpdate": true,
-    "go.useLanguageServer": true, // при наборе кода, активирует подсказки, навигацию по коду, форматирование
-    "editor.codeActionsOnSave": {}, // действия при сохранении файла, ничего не указываем чтобы не было конфликтов при сохранении go файлов
-    "go.formatTool": "gofumpt", // утилита для форматирования go файлов.https://github.com/mvdan/gofumpt
-    "[go]": {
-        "editor.formatOnSave": true, // при сохранении файла, будет выполняться форматирование при помощи утилиты gofumpt
-        "editor.codeActionsOnSave": {
-            "source.organizeImports": "explicit"
-        }
+  // Telemetry:
+  "telemetry.editStats.details.enabled": false,
+  "telemetry.editStats.showDecorations": false,
+  "telemetry.feedback.enabled": false,
+  "telemetry.telemetryLevel": "off",
+  "chat.agent.enabled": false,
+  "chat.allowAnonymousAccess": false,
+  "chat.customAgentInSubagent.enabled": false,
+  "chat.edits2.enabled": false,
+  "inlineChat.enableV2": false,
+
+  // Debug:
+  "debug.allowBreakpointsEverywhere": true,
+  "debug.javascript.codelens.npmScripts": "never",
+  "editor.glyphMargin": false,  // hide breakpoints
+  "debug.console.closeOnEnd": true,
+
+  // Workbench:
+  "breadcrumbs.enabled": false,
+  "window.zoomLevel": 1,
+  "files.trimTrailingWhitespace": true,
+  "workbench.startupEditor": "none",
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.autoClosingBrackets": "always",
+  "editor.autoClosingQuotes": "always",
+  // Theme:
+  "workbench.colorTheme": "pustota",
+  "workbench.iconTheme": "ayu",
+  "editor.semanticHighlighting.enabled": false,
+  "workbench.colorCustomizations": {
+    // I customize these two, because other people might
+    // want to have error and warning decorations even in `pustota` theme.
+    "editorError.foreground": "#00000000",
+    "editorWarning.foreground": "#00000000",
+  },
+  "editor.unicodeHighlight.nonBasicASCII": false,
+  // https://github.com/subframe7536/vscode-custom-ui-style extension:
+  "custom-ui-style.electron": {
+    "frame": false, // removes the title bar
+    "transparent": true, // removes white line from the top
+    "titleBarStyle": "hidden",
+    "titleBarOverlay": {
+      "height": 35, // icons and text has the same centring in the title bar
+    }
+  },
+  "window.titleBarStyle": "native",
+  "window.customTitleBarVisibility": "never",
+  // Hide unwanted elements from the UI:
+  "custom-ui-style.stylesheet": {
+    // Hide extra items:
+    ".monaco-toolbar, .quick-input-list .scrollbar, .quick-input-list .action-label": {
+      "visibility": "hidden !important",
+      "display": "none !important",
     },
-    "code-runner.saveFileBeforeRun": true, // сохраняет файл перед запуском
-    "code-runner.clearPreviousOutput": true, // очищает результат предыдущего запуска перез запуском
-    "code-runner.runInTerminal": true,
-    "chat.commandCenter.enabled": false,
-    "explorer.fileNesting.patterns": {
-        "*.ts": "${capture}.js",
-        "*.js": "${capture}.js.map, ${capture}.min.js, ${capture}.d.ts",
-        "*.jsx": "${capture}.js",
-        "*.tsx": "${capture}.ts",
-        "tsconfig.json": "tsconfig.*.json",
-        "package.json": "package-lock.json, yarn.lock, pnpm-lock.yaml, bun.lockb",
-        "*.sqlite": "${capture}.${extname}-*",
-        "*.db": "${capture}.${extname}-*",
-        "*.sqlite3": "${capture}.${extname}-*",
-        "*.db3": "${capture}.${extname}-*",
-        "*.sdb": "${capture}.${extname}-*",
-        "*.s3db": "${capture}.${extname}-*"
+    // Center the title with the filename:
+    ".monaco-workbench .editor-group-container>.title>.label-container>.title-label>.monaco-icon-label-container": {
+      "margin-left": "50px !important",
     },
-    "docker.extension.dockerEngineAvailabilityPrompt": false,
-    "settingsSync.ignoredExtensions": [
-        "ms-vscode.node-debug2",
-        "ms-vscode.node-debug"
-    ],
-    "terminal.integrated.defaultProfile.windows": "Git Bash",
-    "pylint.path": [
-        ".venv",
-        ".env"
-    ],
-    "editor.minimap.size": "fill",
-    "[python]": {
-        "diffEditor.ignoreTrimWhitespace": false,
-        "editor.defaultColorDecorators": "never",
-        "editor.formatOnType": true,
-        "editor.wordBasedSuggestions": "off"
+    // Offset terminal title:
+    ".composite.title.has-composite-bar": {
+      "margin-left": "50px !important",
     },
+    // Remove "Merge in merge editor" button
+    ".floating-click-widget": {
+      "visibility": "hidden !important",
+      "display": "none !important",
+    },
+  },
+
+
+ // Editor:
+  "editor.fontSize": 14,
+  //"editor.fontFamily": "Fira Code",
+  "editor.fontFamily": "Consolas, 'Courier New', monospace",
+  "editor.lineNumbers": "on",
+  "editor.selectionHighlight": true,
+  "editor.accessibilitySupport": "off",
+  "search.showLineNumbers": true,
+
+  // "editor.semanticHighlighting.enabled": false,
+  "editor.formatOnSave": true,
+  "editor.minimap.enabled": false,
+  "editor.stickyScroll.enabled": false,
+  "editor.semanticTokenColorCustomizations": {
+    "rules": {
+      "*.deprecated": {
+        "strikethrough": true
+      }
+    }
+  },
+
+  // Terminal:
+  // "terminal.integrated.cwd": "${workspaceFolder}",
+  "terminal.integrated.scrollback": 256000,
+  "terminal.integrated.defaultProfile.windows": "Git Bash",
+  "powershell.codeFormatting.useCorrectCasing": false, //permits all lowercase keywords
+
+  // Files:
+  "files.autoSave": "onFocusChange",
+  // "files.dialog.defaultPath": "$env:USERPROFILE\\Code",
+  "files.associations": {
+    ".babelrc": "jsonc",
+    ".eslintrc": "jsonc",
+    "*.pyi": "python",
+    "*.bats": "shellscript",
+    "CMakeLists.txt": "cmake",
+    "*.cmake": "cmake",
+    "*CMakeLists.txt": "cmake",
+    "*.go": "go",
+    "go.mod": "go.mod",
+    "go.sum": "go.sum",
+    "go.work": "go.work"
+  },
+  "files.exclude": {
+    "**/.DS_Store": true,
+    "**/node_modules": true,
+    "**/bower_components": true,
+    "**/__pycache__": true,
+    "**/.cache": true,
+    "**/.idea": true,
+    "**/.pytest_cache": true,
+    "**/.mypy_cache": true,
+    "**/.venv": true,
+    "**/.coverage": true,
+    "**/*.py[co]": true,
+    "**/htmlcoverage": true,
+    "**/docs/build": true,
+  },
+  "workbench.editorAssociations": {
+    "*.ipynb": "jupyter-notebook",
+  },
+
+  // Tools, extensions, and languages:
+  "problems.decorations.enabled": false,
+  "git.autofetch": false,
+  "git.showInlineOpenFileAction": false,
+  "git.autorefresh": true,
+  "git.decorations.enabled": true,
+  "git.openRepositoryInParentFolders": "never",
+  "git.blame.editorDecoration.enabled": false,
+
+  // Python:
+  "[python]": {
+    "editor.tabSize": 4,
+    "editor.defaultColorDecorators": "never",
+    "editor.formatOnType": true,
+    "editor.wordBasedSuggestions": "off",
     "diffEditor.ignoreTrimWhitespace": false,
-    "remote.SSH.experimental.chat": false,
-    "telemetry.feedback.enabled": false,
-    "chat.agent.enabled": false,
-    "chat.notifyWindowOnConfirmation": false,
-    "javascript.updateImportsOnFileMove.enabled": "never",
-    "terminal.integrated.stickyScroll.enabled": false,
-    "workbench.settings.applyToAllProfiles": [
-    
-    ] // запуск в терминале VSCode
+  },
+  "python.analysis.completeFunctionParens": false,
+  "python.createEnvironment.trigger": "off",
+  "python.terminal.activateEnvInCurrentTerminal": false,
+  "python.terminal.activateEnvironment": false,
+  "python.terminal.shellIntegration.enabled": false,
+  "python.languageServer": "Pylance",
+  "python.analysis.reportExtraTelemetry": false,
+  "python.analysis.addHoverSummaries": false,
+  "python.analysis.ignore": [
+    "**/*.py"
+  ], // do not run typechecking
+  "python.analysis.typeCheckingMode": "off",
+  "python.analysis.autoImportCompletions": false,
+  "python.analysis.autoSearchPaths": false,
+  "python.experiments.enabled": false,
+  "python.testing.autoTestDiscoverOnSaveEnabled": false,
+
+  // Go:
+  "go.useLanguageServer": true,
+  "go.formatTool": "gofumpt",
+  "[go]": {
+    "editor.insertSpaces": false,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    },
+    "editor.formatOnSave": true,
+    "editor.autoClosingBrackets": "always",
+    "editor.autoClosingQuotes": "always",
+    "editor.autoSurround": "languageDefined",
+
+    "editor.semanticHighlighting.enabled": false
+  },
+  "gopls": {
+    "ui.semanticTokens": true
+  },
+
+  // JSON
+  "[json]": {
+    "editor.tabSize": 2,
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  // JSONC
+  "[jsonc]": {
+    "editor.tabSize": 2,
+    "editor.defaultFormatter": "denoland.vscode-deno",
+    "editor.formatOnSave": true
+  },
+  "[plaintext]": {
+    "editor.wordWrap": "on"
+  },
+  "[markdown]": {
+    "editor.wordWrap": "on"
+  },
+  "html.autoClosingTags": false,
+  "[html]": {
+    "editor.defaultFormatter": "vscode.html-language-features"
+  },
 }
