@@ -1,6 +1,8 @@
 {
   "update.mode": "manual",
   "extensions.autoUpdate": false,
+  "keyboard.dispatch": "keyCode",
+  // "http.proxy": "",
 
   // Anti-slop:
   "editor.aiStats.enabled": false,
@@ -55,7 +57,10 @@
 
   // Workbench:
   "breadcrumbs.enabled": false,
-  "window.zoomLevel": 1,
+  "window.zoomLevel": 0.15,
+  "window.titleBarStyle": "native",
+  "window.menuBarVisibility": "toggle",
+  "window.customTitleBarVisibility": "never",
   "files.trimTrailingWhitespace": true,
   "workbench.startupEditor": "none",
   "editor.bracketPairColorization.enabled": true,
@@ -63,62 +68,20 @@
   "editor.autoClosingBrackets": "always",
   "editor.autoClosingQuotes": "always",
   // Theme:
-  "workbench.colorTheme": "pustota",
-  "workbench.iconTheme": "ayu",
-  "editor.semanticHighlighting.enabled": false,
-  "workbench.colorCustomizations": {
-    // I customize these two, because other people might
-    // want to have error and warning decorations even in `pustota` theme.
-    "editorError.foreground": "#00000000",
-    "editorWarning.foreground": "#00000000",
-  },
+  "workbench.colorTheme": "Default Dark+",
   "editor.unicodeHighlight.nonBasicASCII": false,
-  // https://github.com/subframe7536/vscode-custom-ui-style extension:
-  "custom-ui-style.electron": {
-    "frame": false, // removes the title bar
-    "transparent": true, // removes white line from the top
-    "titleBarStyle": "hidden",
-    "titleBarOverlay": {
-      "height": 35, // icons and text has the same centring in the title bar
-    }
-  },
-  "window.titleBarStyle": "native",
-  "window.customTitleBarVisibility": "never",
-  // Hide unwanted elements from the UI:
-  "custom-ui-style.stylesheet": {
-    // Hide extra items:
-    ".monaco-toolbar, .quick-input-list .scrollbar, .quick-input-list .action-label": {
-      "visibility": "hidden !important",
-      "display": "none !important",
-    },
-    // Center the title with the filename:
-    ".monaco-workbench .editor-group-container>.title>.label-container>.title-label>.monaco-icon-label-container": {
-      "margin-left": "50px !important",
-    },
-    // Offset terminal title:
-    ".composite.title.has-composite-bar": {
-      "margin-left": "50px !important",
-    },
-    // Remove "Merge in merge editor" button
-    ".floating-click-widget": {
-      "visibility": "hidden !important",
-      "display": "none !important",
-    },
-  },
 
 
- // Editor:
-  "editor.fontSize": 14,
+  // Editor:
+  //"editor.fontSize": 12,
   //"editor.fontFamily": "Fira Code",
-  "editor.fontFamily": "Consolas, 'Courier New', monospace",
   "editor.lineNumbers": "on",
   "editor.selectionHighlight": true,
   "editor.accessibilitySupport": "off",
   "search.showLineNumbers": true,
-
-  // "editor.semanticHighlighting.enabled": false,
+  "editor.semanticHighlighting.enabled": false,
   "editor.formatOnSave": true,
-  "editor.minimap.enabled": false,
+  //"editor.minimap.enabled": false,
   "editor.stickyScroll.enabled": false,
   "editor.semanticTokenColorCustomizations": {
     "rules": {
@@ -132,7 +95,6 @@
   // "terminal.integrated.cwd": "${workspaceFolder}",
   "terminal.integrated.scrollback": 256000,
   "terminal.integrated.defaultProfile.windows": "Git Bash",
-  "powershell.codeFormatting.useCorrectCasing": false, //permits all lowercase keywords
 
   // Files:
   "files.autoSave": "onFocusChange",
